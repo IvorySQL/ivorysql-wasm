@@ -1,0 +1,20 @@
+# release-ivorysql.sh 配置文件模板
+#
+# 使用方法:
+#   cp release.conf.example release.conf
+#   取消注释并填入实际值。release.conf 已加入 .gitignore, 不会被提交。
+#
+# 优先级: 命令行参数 > 环境变量 > 本文件
+# 变量名与环境变量一致。
+
+# 生产服务器 SSH 目标(user@host, 或 ~/.ssh/config 中定义的别名)
+#RELEASE_HOST="user@prod-server"
+
+# 远端发布根目录, 实际发布到 <RELEASE_PATH>/v<版本>/runtime/ 下
+#RELEASE_PATH="/srv/www/ivorysql-demo"
+
+# SSH 端口(默认 22)
+#RELEASE_PORT="22"
+
+# 快照压缩级别(默认 22)
+#RELEASE_ZSTD_LEVEL="22"
