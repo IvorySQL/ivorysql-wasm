@@ -1,0 +1,5 @@
+# 无头生成快照的中间产物(压缩后为 v86state.bin.zst)
+packages/runtime/state/v86state.bin
+
+# 发布配置(含生产服务器地址, 不入库; 模板见 release.conf.example)
+release.conf
