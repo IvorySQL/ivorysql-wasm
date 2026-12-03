@@ -29,7 +29,7 @@ if ! [[ "$JOBS" =~ ^[0-9]+$ ]] || [ "$JOBS" -lt 1 ]; then
     exit 1
 fi
 
-export IVORYSQL_VERSION=5.7
+export IVORYSQL_VERSION=6.0
 sed -i "s/const version = \".*\"/const version = \"$IVORYSQL_VERSION\"/g" ../runtime/index.html
 # 方案 6：预下载 IvorySQL 源码到持久化 dl/ 缓存，绕开 github 直连不稳定问题
 # （buildroot 会直接复用 dl/postgresql/ 下的同名文件，跳过下载）
