@@ -42,7 +42,7 @@ if [ ! -f "dl/postgresql/IvorySQL_${IVORYSQL_VERSION}.tar.gz" ]; then
 fi
 
 #add for ivorysql version
-docker build --build-arg IVORYSQL_VERSION=$IVORYSQL_VERSION -t buildroot .
+docker build --build-arg IVORYSQL_VERSION=$IVORYSQL_VERSION -t buildroot . || exit "$?"
 
 # 方案 1~3：把 dl/（下载缓存）、output/（增量编译产物）、ccache/ 挂载出来，
 # 容器退出后缓存保留，第二次构建不再全量重下/重编
