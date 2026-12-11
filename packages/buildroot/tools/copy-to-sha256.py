@@ -20,6 +20,15 @@ def hash_fileobj(f) -> str:
         h.update(b)
     return h.hexdigest()
 
+def blob_exists(path, expected_hash):
+    if not os.path.exists(path):
+        return False
+    actual_hash = hash_file(path)
+    if actual_hash != expected_hash:
+        raise ValueError("Cached blob {} has SHA-256 {}, expected {}".format(
+            path, actual_hash, expected_hash))
+    return True
+
 def main():
     logging.basicConfig(format="%(message)s")
     logger = logging.getLogger("copy")
@@ -67,7 +76,7 @@ def handle_dir(logger, from_path: str, to_path: str):
             filename = file_hash[0:HASH_LENGTH] + ".bin"
             to_abs = os.path.join(to_path, filename)
 
-            if os.path.exists(to_abs):
+            if blob_exists(to_abs, file_hash):
                 logger.info("Exists, skipped {} ({})".format(to_abs, absname))
             else:
                 logger.info("cp {} {}".format(absname, to_abs))
@@ -81,13 +90,13 @@ def handle_tar(logger, tar, to_path: str):
             filename = file_hash[0:HASH_LENGTH] + ".bin"
             to_abs = os.path.join(to_path, filename)
 
-            if os.path.exists(to_abs):
+            if blob_exists(to_abs, file_hash):
                 logger.info("Exists, skipped {} ({})".format(to_abs, member.name))
             else:
                 logger.info("Extracted {} ({})".format(to_abs, member.name))
-                to_file = open(to_abs, "wb")
                 f.seek(0)
-                shutil.copyfileobj(f, to_file)
+                with open(to_abs, "wb") as to_file:
+                    shutil.copyfileobj(f, to_file)
 
 
 if __name__ == "__main__":
